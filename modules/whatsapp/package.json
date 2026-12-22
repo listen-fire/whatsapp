@@ -1,0 +1,141 @@
+{
+  "name": "@listen-fire/whatsapp",
+  "license": "Apache-2.0",
+  "version": "0.15.0",
+  "publishTo": "ghcr.io/listen-fire/whatsapp",
+  "description": "WhatsApp (the Meta Cloud API: the messages a number receives, the replies, reactions and typing it sends, the media on them) as a module. Loaded in process by the platform, served by serve-module everywhere else.",
+  "engines": {
+    "node": ">=24.20.0 <25"
+  },
+  "scripts": {
+    "code:type-check": "tsc --pretty --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "build:npm": "node ../../scripts/build-npm-package.mjs .",
+    "build:component": "lf-build-component"
+  },
+  "main": "index.ts",
+  "types": "index.ts",
+  "type": "commonjs",
+  "lf": {
+    "name": "@lf/whatsapp",
+    "component": "dist/whatsapp.wasm",
+    "addressField": "baseUrl",
+    "reaches": [
+      "graph.facebook.com"
+    ],
+    "reachesAnyHost": "Meta serves media from links on hosts its documentation does not name, and the download needs the access token.",
+    "capabilities": [
+      "files"
+    ],
+    "kit": {
+      "fake": [
+        "node",
+        "__test__/serve_fake.cjs"
+      ],
+      "credential": {
+        "answers": [
+          "kit-token",
+          "PN-1",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "writes": "kit-writes",
+      "deliveries": {
+        "webhookSecret": "kit-whatsapp-secret",
+        "programs": {
+          "read_document": {
+            "body": "kit-deliveries/read_document.json",
+            "headers": {
+              "content-type": "application/json",
+              "x-hub-signature-256": "sha256=ce87636c1aab46b9017fed52fd5e75d8ece772dec1204d7b3a4b6c70aeba9cad"
+            }
+          },
+          "reply": {
+            "body": "kit-deliveries/reply.json",
+            "headers": {
+              "content-type": "application/json",
+              "x-hub-signature-256": "sha256=7b13bb1e30dd77e9a5f20516597172fab0d3c6a0df0840a4fd5736f6d1cd94bb"
+            }
+          },
+          "react": {
+            "body": "kit-deliveries/react.json",
+            "headers": {
+              "content-type": "application/json",
+              "x-hub-signature-256": "sha256=bcfab152a244f28db454a319764c8ecba73471c73331840514ae07dd6d942263"
+            }
+          },
+          "send_document": {
+            "body": "kit-deliveries/send_document.json",
+            "headers": {
+              "content-type": "application/json",
+              "x-hub-signature-256": "sha256=a739cee65f887ff787671b3b0fcfb3abf7acee2f6662bb42b1921b85691f6a41"
+            }
+          },
+          "typing": {
+            "body": "kit-deliveries/typing.json",
+            "headers": {
+              "content-type": "application/json",
+              "x-hub-signature-256": "sha256=cea78d82b97ec9efc44dcb38508f8e3fcdbfbf888851e1e24df987768f0e697c"
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@listen-fire/module-kit": "^0.18.0",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@listen-fire/engine": ">=0.16.0 <1.0.0",
+    "@listen-fire/engine-contracts": ">=0.16.0 <1.0.0",
+    "@listen-fire/movement-lang": ">=0.16.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@listen-fire/engine": "^0.18.0",
+    "@listen-fire/engine-contracts": "^0.18.0",
+    "@listen-fire/fake-channels": "^0.13.6",
+    "@listen-fire/movement-lang": "^0.18.0",
+    "@types/jest": "29.5.14",
+    "@types/node": "20.16.5",
+    "componentize-qjs": "0.6.1",
+    "esbuild": "0.27.4",
+    "typescript": "5.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/listen-fire/whatsapp.git",
+    "directory": "modules/whatsapp"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./*": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "typesVersions": {
+      "*": {
+        "*": [
+          "dist/*",
+          "*"
+        ]
+      }
+    }
+  }
+}
