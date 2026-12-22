@@ -1,0 +1,23 @@
+Listen-Fire
+Copyright 2026 Azava Limited
+
+This product includes software developed by the Listen-Fire contributors,
+licensed under the Apache License, Version 2.0. See LICENSE.
+
+--------------------------------------------------------------------------------
+Third-party software
+--------------------------------------------------------------------------------
+
+The packages this module's component bundles, from the files the bundler read
+(lf-build-component, over component.ts): name, version, licence. The notice text of each
+ships inside the package under `node_modules`, and inside the container image that bundles it.
+
+@listen-fire/engine 0.18.0 Apache-2.0
+@listen-fire/engine-contracts 0.18.0 Apache-2.0
+@listen-fire/module-kit 0.18.0 Apache-2.0
+@listen-fire/module-runtime 0.13.0 Apache-2.0
+@listen-fire/movement-lang 0.18.0 Apache-2.0
+@noble/hashes 1.8.0 MIT
+core-js 3.38.1 MIT
+safe-stable-stringify 2.5.0 MIT
+zod 4.6.7 MIT
